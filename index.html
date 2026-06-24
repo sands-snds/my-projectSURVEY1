@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Survey Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #E6E6FA; /* Lavender */
+      padding: 20px;
+    }
+
+    form {
+      background: #F8F4FF; /* Light lavender */
+      padding: 20px;
+      max-width: 500px;
+      margin: auto;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(123, 104, 238, 0.2);
+      border: 2px solid #D8BFD8;
+    }
+
+    h1 {
+      text-align: center;
+      color: #6A5ACD; /* Lavender purple */
+      margin-bottom: 10px;
+    }
+
+    hr {
+      border: 1px solid #D8BFD8;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #4B0082;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 4px;
+      border: 1px solid #C8A2C8;
+      box-sizing: border-box;
+    }
+
+    fieldset {
+      margin-top: 20px;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #C8A2C8;
+    }
+
+    legend {
+      color: #6A5ACD;
+      font-weight: bold;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #9370DB; /* Medium lavender */
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #7B68EE;
+    }
+  </style>
+</head>
+<body>
+
+<form id="googleForm">
+  <h1>Survey Form</h1>
+  <hr>
+
+  <label for="name">Name</label>
+  <input type="text" name="name" id="name" required>
+
+  <label for="gender">Gender</label>
+  <select name="gender" id="gender">
+    <option value="Male">Male</option>
+    <option value="Female">Female</option>
+    <option value="Other">Other</option>
+  </select>
+
+  <fieldset>
+    <legend>Age Group</legend>
+    <label><input type="radio" name="ageGroup" value="Under 18"> Under 18</label>
+    <label><input type="radio" name="ageGroup" value="18-30"> 18-30</label>
+    <label><input type="radio" name="ageGroup" value="31-50"> 31-50</label>
+    <label><input type="radio" name="ageGroup" value="51+"> 51+</label>
+  </fieldset>
+
+  <label for="comments">Comments</label>
+  <textarea name="comments" id="comments" rows="4"></textarea>
+
+  <button type="submit">Submit</button>
+</form>
+
+<script>
+  const scriptURL = 'https://script.google.com/macros/s/AKfycbyPQz5Ovfyca8lZBCANAHJQW9BnN8BcHPV2SrgpwnfuwPQhcs8OgS6yilMbIH6TraP6/exec';
+  const form = document.getElementById('googleForm');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    fetch(scriptURL, {
+      method: 'POST',
+      body: new FormData(form)
+    })
+    .then(response => {
+      alert("Form submitted successfully!");
+      form.reset();
+    })
+    .catch(error => alert('Error! ' + error.message));
+  });
+</script>
+
+</body>
+</html>
